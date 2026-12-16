@@ -1,0 +1,103 @@
+.login-form.ant-form {
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  margin: clamp(32px, 12vh, 120px) auto;
+  padding: clamp(20px, 5vw, 36px);
+  background: #fff;
+  border: 1px solid #e5e9f0;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgb(22 53 89 / 8%);
+  text-align: left;
+}
+
+.login-form h1 {
+  margin: 0 0 24px;
+  font-size: 28px;
+  font-weight: 600;
+  text-align: center;
+  color: #172033;
+}
+
+.login-form .ant-form-item:last-child {
+  margin-bottom: 0;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 16px clamp(12px, 4vw, 40px);
+  background-color: white;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(12px, 4vw, 30px);
+}
+
+.navigation a {
+  text-decoration: none;
+  color: #1890ff;
+  padding: 10px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.navigation a.active {
+  border-bottom-color: #1890ff;
+}
+
+.videos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.videos.grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+#root .ant-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+  #root {
+    padding: 0 16px 16px;
+  }
+
+  .header {
+    margin-inline: -16px;
+    padding: 8px 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .videos {
+    gap: 12px;
+  }
+
+  #root .ant-card .ant-card-body {
+    padding: 14px;
+  }
+
+  /* Кнопки действий в избранном */
+  #root > .ant-card .ant-btn {
+    width: 100%;
+    margin-top: 8px;
+    white-space: normal;
+    height: auto;
+    min-height: 40px;
+  }
+
+  #root .ant-input,
+  .ant-modal .ant-input,
+  .ant-modal .ant-input-number-input {
+    font-size: 16px;
+  }
+}
