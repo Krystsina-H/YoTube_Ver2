@@ -3,7 +3,7 @@ import { Button, Form, Input, Alert, Empty } from 'antd';
 import { HeartOutlined } from '@ant-design/icons';
 import { searchVideosRequest } from '../api/youtubeApi';
 import { setVideos } from '../RTK/slices/searchSlice';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import ViewSwitcher from '../components/ViewSwitcher';
 import VideoCard from '../components/VideoCard';
 import SaveQueryModal from '../components/SaveQueryModal';
@@ -12,11 +12,17 @@ const SearchPage = () => {
   const dispatch = useDispatch();
   const videos = useSelector((state) => state.search.items);
   const [isLoading, setIsLoading] = useState(false);
-  const [viewMode, setViewMode] = useState('list');
+  const [viewMode, setViewMode] = useState(
+    () => localStorage.getItem('viewMode') || 'list',
+  );
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [error, setError] = useState(null);
   const query = useSelector((state) => state.search.query);
   const [title, setTitle] = useState('');
+
+  useEffect(() => {
+    localStorage.setItem('viewMode', viewMode);
+  }, [viewMode]);
 
   const handleChange = (e) => {
     setTitle(e.target.value);
