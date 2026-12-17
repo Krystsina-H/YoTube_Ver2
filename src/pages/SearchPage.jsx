@@ -16,7 +16,12 @@ const SearchPage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [error, setError] = useState(null);
   const query = useSelector((state) => state.search.query);
+  const [title, setTitle] = useState('');
 
+  const handleChange = (e) => {
+    setTitle(e.target.value);
+  };
+  console.log(videos);
   const handleSearch = async (values) => {
     const searchQuery = values.query.trim();
     setIsLoading(true);
@@ -76,10 +81,14 @@ const SearchPage = () => {
         <ViewSwitcher viewMode={viewMode} setViewMode={setViewMode} />
       )}
       <div className={`videos ${viewMode}`}>
-        {videos.map((item) => (
-          <VideoCard key={item.id.videoId} item={item} />
-        ))}
+        {videos
+          .filter((item) => item.snippet.title.includes(title))
+          .map((item) => (
+            <VideoCard key={item.id.videoId} item={item} />
+          ))}
       </div>
+
+      <input value={title} onChange={handleChange} />
       <SaveQueryModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
