@@ -20,6 +20,8 @@ const SearchPage = () => {
   const query = useSelector((state) => state.search.query);
   const [title, setTitle] = useState('');
 
+  const [sortDate, seSortDate] = useState('new');
+
   useEffect(() => {
     localStorage.setItem('viewMode', viewMode);
   }, [viewMode]);
@@ -83,17 +85,28 @@ const SearchPage = () => {
       {!isLoading && !error && query && videos.length === 0 && (
         <Empty description="Видео не найдены" />
       )}
+
+      <div>
+        <Button onClick={() => seSortDate('new')}>Снаала новые</Button>
+        <Button onClick={() => seSortDate('old')}>Снаала старые</Button>
+      </div>
       {videos.length > 0 && (
         <ViewSwitcher viewMode={viewMode} setViewMode={setViewMode} />
       )}
       <div className={`videos ${viewMode}`}>
         {videos
           .filter((item) => item.snippet.title.includes(title))
+          .sort((a, b) => {
+            const newDateA = new Date(a.snippet.publishedAt);
+            const newDateB = new Date(b.snippet.publishedAt);
+            return sortDate === 'new'
+              ? newDateB - newDateA
+              : newDateA - newDateB;
+          })
           .map((item) => (
             <VideoCard key={item.id.videoId} item={item} />
           ))}
       </div>
-
       <input value={title} onChange={handleChange} />
       <SaveQueryModal
         isOpen={isModalOpen}
