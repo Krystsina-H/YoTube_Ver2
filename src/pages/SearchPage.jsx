@@ -21,6 +21,7 @@ const SearchPage = () => {
   const [title, setTitle] = useState('');
 
   const [sortDate, seSortDate] = useState('new');
+  const [history, setHistory] = useState([]);
 
   useEffect(() => {
     localStorage.setItem('viewMode', viewMode);
@@ -30,8 +31,11 @@ const SearchPage = () => {
     setTitle(e.target.value);
   };
   console.log(videos);
+
   const handleSearch = async (values) => {
     const searchQuery = values.query.trim();
+    const newHistory = history.filter((item) => item !== searchQuery);
+    setHistory([searchQuery, ...newHistory].slice(0, 3));
     setIsLoading(true);
     setError(null);
 
@@ -81,6 +85,16 @@ const SearchPage = () => {
           </Button>
         </Form.Item>
       </Form>
+
+      <div>
+        <h3>История запроса</h3>
+        {history.map((item) => (
+          <Button key={item} onClick={() => handleSearch({ query: item })}>
+            {item}
+          </Button>
+        ))}
+      </div>
+
       {error && <Alert type="error" title={error} showIcon />}
       {!isLoading && !error && query && videos.length === 0 && (
         <Empty description="Видео не найдены" />
